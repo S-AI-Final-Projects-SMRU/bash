@@ -20,6 +20,7 @@ description = "long different strands"
 [919f8ef0-b767-4d1b-8516-6379d07fcb28]
 description = "disallow first strand longer"
 include = false
+comment = "Superseded by b9228bb1-465f-4141-b40f-1f99812de5a8 (reimplements 919f8ef0-b767-4d1b-8516-6379d07fcb28), which covers two non-empty arguments where the first strand is longer; test_no_input (0 args) and test_invalid_input (1 arg) check argument count, while test_expose_subtle_pattern_bug checks literal pattern-character comparison."
 
 [b9228bb1-465f-4141-b40f-1f99812de5a8]
 description = "disallow first strand longer"
@@ -27,6 +28,7 @@ description = "disallow first strand longer"
 [8a2d4ed0-ead5-4fdd-924d-27c4cf56e60e]
 description = "disallow second strand longer"
 include = false
+comment = "Superseded by dab38838-26bb-4fff-acbe-3b0a9bfeba2d (reimplements 8a2d4ed0-ead5-4fdd-924d-27c4cf56e60e), which covers two non-empty arguments where the second strand is longer; test_no_input (0 args) and test_invalid_input (1 arg) check argument count, while test_expose_subtle_pattern_bug checks literal pattern-character comparison."
 
 [dab38838-26bb-4fff-acbe-3b0a9bfeba2d]
 description = "disallow second strand longer"
@@ -34,10 +36,12 @@ description = "disallow second strand longer"
 [5dce058b-28d4-4ca7-aa64-adfe4e17784c]
 description = "disallow left empty strand"
 include = false
+comment = "Superseded by db92e77e-7c72-499d-8fe6-9354d2bfd504, then b764d47c-83ff-4de2-ab10-6cfe4b15c0f3 (reimplements db92e77e-7c72-499d-8fe6-9354d2bfd504); an explicitly supplied empty first strand still counts as a 2-argument call, distinct from test_no_input (0 args) and test_invalid_input (1 arg), while test_expose_subtle_pattern_bug checks literal pattern-character comparison."
 
 [db92e77e-7c72-499d-8fe6-9354d2bfd504]
 description = "disallow left empty strand"
 include = false
+comment = "Reimplements 5dce058b-28d4-4ca7-aa64-adfe4e17784c; superseded by b764d47c-83ff-4de2-ab10-6cfe4b15c0f3, which covers an explicitly supplied empty first strand (still a 2-argument call, unlike test_no_input with 0 args and test_invalid_input with 1 arg), while test_expose_subtle_pattern_bug checks literal pattern-character comparison."
 
 [b764d47c-83ff-4de2-ab10-6cfe4b15c0f3]
 description = "disallow empty first strand"
@@ -45,10 +49,12 @@ description = "disallow empty first strand"
 [38826d4b-16fb-4639-ac3e-ba027dec8b5f]
 description = "disallow right empty strand"
 include = false
+comment = "Superseded by 920cd6e3-18f4-4143-b6b8-74270bb8f8a3, then 9ab9262f-3521-4191-81f5-0ed184a5aa89 (reimplements 920cd6e3-18f4-4143-b6b8-74270bb8f8a3); an explicitly supplied empty second strand still counts as a 2-argument call, distinct from test_no_input (0 args) and test_invalid_input (1 arg), while test_expose_subtle_pattern_bug checks literal pattern-character comparison."
 
 [920cd6e3-18f4-4143-b6b8-74270bb8f8a3]
 description = "disallow right empty strand"
 include = false
+comment = "Reimplements 38826d4b-16fb-4639-ac3e-ba027dec8b5f; superseded by 9ab9262f-3521-4191-81f5-0ed184a5aa89, which covers an explicitly supplied empty second strand (still a 2-argument call, unlike test_no_input with 0 args and test_invalid_input with 1 arg), while test_expose_subtle_pattern_bug checks literal pattern-character comparison."
 
 [9ab9262f-3521-4191-81f5-0ed184a5aa89]
 description = "disallow empty second strand"
