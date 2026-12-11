@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# local version: 2.1.0.1
+# generated on 2026-12-09T09:13:56+00:00
 
 @test 'first_generic_verse' {
     #[[ $BATS_RUN_SKIPPED == "true" ]] || skip
