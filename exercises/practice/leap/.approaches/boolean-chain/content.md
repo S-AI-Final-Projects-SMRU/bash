@@ -1,13 +1,17 @@
 # Chaining Boolean expressions
 
 ```bash
-year=$1
+[[ $# -eq 1 && $1 =~ ^[0-9]+$ ]] || { echo "Usage: leap.sh <year>"; exit 1; }
+year=$(( 10#$1 ))
 if (( year % 4 == 0 && (year % 100 != 0 || year % 400 == 0) )); then
     echo true
 else
     echo false
-fi 
+fi
 ```
+
+First, the script checks that exactly one non-negative integer argument was passed, exiting with a usage message otherwise.
+Using `10#$1` forces base-10 conversion so numbers with leading zeros (such as `08` or `09`) are not treated as invalid octal literals.
 
 The Boolean expression `year % 4 == 0` checks the remainder from dividing `year` by 4.
 If a year is evenly divisible by 4, the remainder will be zero.

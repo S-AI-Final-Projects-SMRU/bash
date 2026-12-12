@@ -49,15 +49,32 @@ next_day=$(date -d "$year-02-28 + 1 day" '+%d')
 Add a day to February 28th for the year and see if the new day is the 29th.
 For more information, see the [external tools approach][approach-external-tools].
 
+## Approach: Case statement
+
+```bash
+year=$1
+case "$(( year % 4 )):$(( year % 100 )):$(( year % 400 ))" in
+    0:0:0) echo true ;;
+    0:0:*) echo false ;;
+    0:*)   echo true ;;
+    *)     echo false ;;
+esac
+```
+
+For more information, see the [Case statement approach][approach-case-statement].
+
 ## Which approach to use?
 
 - The chain of Boolean expressions should be the most efficient, as it proceeds from the most likely to least likely conditions.
 It has a maximum of three checks.
 It is the most efficient approach when testing a year that is not evenly divisible by `100` and is not a leap year, since the most likely outcome is eliminated first.
 - The ternary operator has a maximum of only two checks, but it starts from a less likely condition.
+- The `case` statement lays out every divisibility rule as an explicit pattern,
+  which is very readable, though it evaluates all three remainders up front.
 - Using external tools to do `datetime` addition may be considered a "cheat" for the exercise, and it will be slower than the other approaches.
 
 [modulo-operator]: https://www.gnu.org/software/bash/manual/bash.html#Shell-Arithmetic
 [approach-boolean-chain]: https://exercism.org/tracks/bash/exercises/leap/approaches/boolean-chain
 [approach-ternary-operator]: https://exercism.org/tracks/bash/exercises/leap/approaches/ternary-operator
 [approach-external-tools]: https://exercism.org/tracks/bash/exercises/leap/approaches/external-tools
+[approach-case-statement]: https://exercism.org/tracks/bash/exercises/leap/approaches/case-statement

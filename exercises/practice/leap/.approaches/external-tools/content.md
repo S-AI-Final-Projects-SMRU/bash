@@ -5,6 +5,7 @@ Calling external tools is a natural way to solve problems in Bash: call out to a
 Using GNU `date` to find the date of the day after February 28:
 
 ```bash
+[[ $# -eq 1 && $1 =~ ^[0-9]+$ ]] || { echo "Usage: leap.sh <year>"; exit 1; }
 year=$1
 next_day=$(date -d "$year-02-28 + 1 day" '+%d')
 if [[ $next_day == 29 ]]; then
@@ -13,6 +14,8 @@ else
     echo false
 fi
 ```
+
+The first line ensures exactly one non-negative integer argument was passed before invoking `date`.
 
 Or, more concise but less readable:
 

@@ -35,6 +35,15 @@
       "authors": [
         "glennj"
       ]
+    },
+    {
+      "uuid": "b9bfce9f-243e-443a-96a4-1d14cbdd94e0",
+      "slug": "case-statement",
+      "title": "Case statement",
+      "blurb": "Use a case statement with modulo arithmetic patterns.",
+      "authors": [
+        "Moh-Ayaan"
+      ]
     }
   ]
 }

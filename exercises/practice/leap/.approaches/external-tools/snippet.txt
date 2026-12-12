@@ -1,3 +1,4 @@
+[[ $# -eq 1 && $1 =~ ^[0-9]+$ ]] || { echo "Usage: leap.sh <year>"; exit 1; }
 year=$1
 next_day=$(date -d "$year-02-28 + 1 day" '+%d')
 [[ $next_day == "29" ]] && echo true || echo false

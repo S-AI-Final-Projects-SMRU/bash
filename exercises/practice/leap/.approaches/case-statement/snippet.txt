@@ -1,0 +1,8 @@
+[[ $# -eq 1 && $1 =~ ^[0-9]+$ ]] || { echo "Usage: leap.sh <year>"; exit 1; }
+year=$(( 10#$1 ))
+case "$(( year % 4 )):$(( year % 100 )):$(( year % 400 ))" in
+    0:0:0) echo true ;;
+    0:0:*) echo false ;;
+    0:*)   echo true ;;
+    *)     echo false ;;
+esac

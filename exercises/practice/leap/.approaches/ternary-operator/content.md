@@ -1,13 +1,16 @@
 # Ternary operator
 
 ```bash
-year=$1
+[[ $# -eq 1 && $1 =~ ^[0-9]+$ ]] || { echo "Usage: leap.sh <year>"; exit 1; }
+year=$(( 10#$1 ))
 if (( year % 100 == 0 ? year % 400 == 0 : year % 4 == 0 )); then
     echo true
 else
     echo false
-fi 
+fi
 ```
+
+The first line validates that exactly one non-negative integer argument was provided, and `10#$1` forces base-10 conversion to prevent octal interpretation of leading zeros.
 
 A [conditional operator][ternary-operator], also known as a "ternary conditional operator", or just "ternary operator".
 This structure uses a maximum of two checks to determine if a year is a leap year.
