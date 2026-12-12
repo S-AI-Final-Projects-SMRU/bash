@@ -77,3 +77,11 @@ test_non_numeric_delta_errors() { # @test
     assert_failure
     assert_output    # there is _some_ output
 }
+
+test_alphabetic_delta_errors() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    unset bar
+    run bash clock.sh 1 2 - bar
+    assert_failure
+    assert_output    # there is _some_ output
+}

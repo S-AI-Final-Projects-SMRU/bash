@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 load bats-extra
 
-# generated on 2026-11-08T06:23:17+00:00
+# generated on 2026-12-11T13:57:32+00:00
 
 # * The canonical "Compare two clocks for equality" tests
 #   have not been included: for bash they will simply be 
@@ -426,6 +426,14 @@ test_non_numeric_args_are_errors() { # @test
 test_non_numeric_delta_errors() { # @test
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
     run bash clock.sh 1 2 - 3delta
+    assert_failure
+    assert_output    # there is _some_ output
+}
+
+test_alphabetic_delta_errors() { # @test
+    [[ $BATS_RUN_SKIPPED == "true" ]] || skip
+    unset bar
+    run bash clock.sh 1 2 - bar
     assert_failure
     assert_output    # there is _some_ output
 }
