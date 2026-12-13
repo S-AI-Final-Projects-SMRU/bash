@@ -1285,6 +1285,19 @@
           "associative_arrays",
           "control_flow_conditionals"
         ]
+      },
+      {
+        "slug": "matrix",
+        "name": "Matrix",
+        "uuid": "7b207b77-cdfe-4557-8a66-a34f1f8b84de",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 3,
+        "topics": [
+          "arrays",
+          "parsing",
+          "strings"
+        ]
       }
     ],
     "foregone": [
@@ -1307,7 +1320,6 @@
       "ledger",
       "lens-person",
       "linked-list",
-      "matrix",
       "micro-blog",
       "paasio",
       "parallel-letter-frequency",
